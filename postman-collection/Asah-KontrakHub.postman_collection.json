@@ -1,0 +1,851 @@
+{
+  "info": {
+    "_postman_id": "b4a4a9ae-7b19-4297-bdd8-81ad89bc3f36",
+    "name": "Asah-KontrakHub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49636914"
+  },
+  "item": [
+    {
+      "name": "Data Unit Kontrakan",
+      "item": [
+        {
+          "name": "GetAll Kontrakan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjUxODE4LCJleHAiOjE3OTU3MzgyMTh9.FfxG8FU01P7-XVe2PzZ5cIZzTDb6uJeBU3f6wRKMbRg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/v1/unit",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "unit"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:4000/api/v1/unit",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "unit"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "2194"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"892-iecfONyYW9DiTVDUVeoBqwb2eE0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 00:12:27 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": [\n        {\n            \"idUnit\": 1,\n            \"kodeUnit\": \"KTR-01\",\n            \"hargaPerBulan\": 850000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"terisi\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.352Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.352Z\"\n        },\n        {\n            \"idUnit\": 2,\n            \"kodeUnit\": \"KTR-02\",\n            \"hargaPerBulan\": 700000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"terisi\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.355Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.355Z\"\n        },\n        {\n            \"idUnit\": 3,\n            \"kodeUnit\": \"KTR-03\",\n            \"hargaPerBulan\": 700000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"terisi\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.356Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.356Z\"\n        },\n        {\n            \"idUnit\": 4,\n            \"kodeUnit\": \"KTR-04\",\n            \"hargaPerBulan\": 700000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"terisi\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.358Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.358Z\"\n        },\n        {\n            \"idUnit\": 5,\n            \"kodeUnit\": \"KTR-05\",\n            \"hargaPerBulan\": 600000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"terisi\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.360Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.360Z\"\n        },\n        {\n            \"idUnit\": 6,\n            \"kodeUnit\": \"KTR-06\",\n            \"hargaPerBulan\": 600000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"terisi\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.362Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.362Z\"\n        },\n        {\n            \"idUnit\": 7,\n            \"kodeUnit\": \"KTR-07\",\n            \"hargaPerBulan\": 600000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"kosong\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.365Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.365Z\"\n        },\n        {\n            \"idUnit\": 8,\n            \"kodeUnit\": \"KTR-08\",\n            \"hargaPerBulan\": 600000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"kosong\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.367Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.367Z\"\n        },\n        {\n            \"idUnit\": 9,\n            \"kodeUnit\": \"KTR-09\",\n            \"hargaPerBulan\": 600000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"kosong\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.368Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.368Z\"\n        },\n        {\n            \"idUnit\": 10,\n            \"kodeUnit\": \"KTR-10\",\n            \"hargaPerBulan\": 600000,\n            \"kamarTidur\": 1,\n            \"kamarMandi\": 1,\n            \"dapur\": 1,\n            \"lebarUnit\": null,\n            \"status\": \"kosong\",\n            \"dibuatPada\": \"2026-11-25T16:08:42.370Z\",\n            \"diperbaruiPada\": \"2026-11-25T16:08:42.370Z\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetById Kontrakan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjUxODE4LCJleHAiOjE3OTU3MzgyMTh9.FfxG8FU01P7-XVe2PzZ5cIZzTDb6uJeBU3f6wRKMbRg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/v1/unit/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "unit",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:4000/api/v1/unit/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "unit",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "256"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"100-OYk7qt9UUb64x+cYPWH+FSC1FKY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 00:14:21 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"idUnit\": 2,\n        \"kodeUnit\": \"KTR-02\",\n        \"hargaPerBulan\": 700000,\n        \"kamarTidur\": 1,\n        \"kamarMandi\": 1,\n        \"dapur\": 1,\n        \"lebarUnit\": null,\n        \"status\": \"terisi\",\n        \"dibuatPada\": \"2026-11-25T16:08:42.355Z\",\n        \"diperbaruiPada\": \"2026-11-25T16:08:42.355Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Tambah Unit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjUxODE4LCJleHAiOjE3OTU3MzgyMTh9.FfxG8FU01P7-XVe2PzZ5cIZzTDb6uJeBU3f6wRKMbRg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"kode_unit\" : \"KTR-11\",\r\n    \"harga_per_bulan\" : 600000,\r\n    \"status\" : \"kosong\"\r\n }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/v1/unit",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "unit"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"kode_unit\" : \"KTR-11\",\r\n    \"harga_per_bulan\" : 600000,\r\n    \"status\" : \"kosong\"\r\n }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4000/api/v1/unit",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "unit"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "257"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"101-NIBss4m6Xe/wap4yFnk9bf/u20E\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 00:32:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"idUnit\": 11,\n        \"kodeUnit\": \"KTR-11\",\n        \"hargaPerBulan\": 600000,\n        \"kamarTidur\": 1,\n        \"kamarMandi\": 1,\n        \"dapur\": 1,\n        \"lebarUnit\": null,\n        \"status\": \"kosong\",\n        \"dibuatPada\": \"2026-11-26T00:32:47.265Z\",\n        \"diperbaruiPada\": \"2026-11-26T00:32:47.265Z\"\n    }\n}"
+            },
+            {
+              "name": "409 Duplikat Data",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"kode_unit\" : \"KTR-1\",\r\n    \"harga_per_bulan\" : 2000000,\r\n    \"status\" : \"kosong\"\r\n }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4000/api/v1/unit",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "unit"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-4sRDj39iE5U6Rsr6rtiJHj/S9aI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 00:39:12 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sukses\": false,\n    \"pesan\": \"Data duplikat , sudah ada sebelumnya\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit Data status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjU0NzM1LCJleHAiOjE3OTU3NDExMzV9.elQwuOYkvJBqeDbDE14q3KcHp6syusF1gueIlUe03qM",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\" : \"terisi\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/v1/unit/36",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "unit",
+                "36"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\" : \"terisi\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4000/api/v1/unit/36",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "unit",
+                    "36"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "258"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"102-vYPs5ZnmWmv9GRNod7L64M9EeAQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 01:21:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"idUnit\": 36,\n        \"kodeUnit\": \"KTR-11\",\n        \"hargaPerBulan\": 2000000,\n        \"kamarTidur\": 1,\n        \"kamarMandi\": 1,\n        \"dapur\": 1,\n        \"lebarUnit\": null,\n        \"status\": \"terisi\",\n        \"dibuatPada\": \"2026-11-26T01:12:19.060Z\",\n        \"diperbaruiPada\": \"2026-11-26T01:21:38.617Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete By Id Unit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjU0NzM1LCJleHAiOjE3OTU3NDExMzV9.elQwuOYkvJBqeDbDE14q3KcHp6syusF1gueIlUe03qM",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/v1/unit/39",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "unit",
+                "39"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:4000/api/v1/unit/39",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "unit",
+                    "39"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "56"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"38-hS5PwjzX308tZl2Skd4AhEX1ZYU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 26 Nov 2026 01:40:18 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"id_unit\": 39\n    }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Post Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\" : \"pemilik@gmail.com\",\r\n    \"kata_sandi\" : \"pemilik123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4000/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\" : \"pemilik@gmail.com\",\r\n    \"kata_sandi\" : \"pemilik123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "318"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"13e-z/Byxm0VGRexF3QcRYyM4W66/HI\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Nov 2026 00:10:18 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjUxODE4LCJleHAiOjE3OTU3MzgyMTh9.FfxG8FU01P7-XVe2PzZ5cIZzTDb6uJeBU3f6wRKMbRg\",\n        \"pengguna\": {\n            \"id_pengguna\": 1,\n            \"email\": \"pemilik@gmail.com\",\n            \"peran\": \"pemilik\"\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Auth",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBlbWlsaWtAZ21haWwuY29tIiwicGVyYW4iOiJwZW1pbGlrIiwiaWF0IjoxNzk1NjU0NzM1LCJleHAiOjE3OTU3NDExMzV9.elQwuOYkvJBqeDbDE14q3KcHp6syusF1gueIlUe03qM",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/api/v1/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/v1/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "123"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"7b-GpRl1RocZHYgNG1g6kb0SVLRFSE\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Nov 2026 01:03:00 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"email\": \"pemilik@gmail.com\",\n        \"peran\": \"pemilik\",\n        \"iat\": 1795654735,\n        \"exp\": 1795741135\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cek Server",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "57"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"39-Rzzhrj+0BLDfmfMR3TkUJit7J+4\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Nov 2026 01:53:56 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"sukses\": true,\n    \"pesan\": \"Berhasil\",\n    \"data\": {\n        \"status\": \"ok\"\n    }\n}"
+        }
+      ]
+    }
+  ]
+}
