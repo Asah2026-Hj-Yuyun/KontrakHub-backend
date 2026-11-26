@@ -1,6 +1,6 @@
 # KontrakHub — Backend Pengelolaan Data Unit
 
-Backend Express + PostgreSQL + Drizzle untuk Kontrakan Haji Yuyun, bagian Amirul dan Sunu.
+Backend Express + PostgreSQL + Drizzle untuk Kontrakan Haji Yuyun, 
 Fitur di repo ini: Pengelolaan Data Unit dan login (auth).
 
 ## Yang dibutuhkan
