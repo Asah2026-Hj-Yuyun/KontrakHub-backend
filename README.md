@@ -16,10 +16,10 @@ Fitur di repo ini: Pengelolaan Data Unit dan login (auth).
 
 ```bash
 git clone <URL_REPO_KAMU>
-cd backed-KontrakHub
+cd backend-KontrakHub
 ```
 
-Ganti `<URL_REPO_KAMU>` dengan URL repo GitHub kamu.
+Ganti `<URL_REPO_KAMU>` dengan URL repo GitHub kamu. Sesuaikan `cd` dengan nama folder hasil clone (nama repo kamu).
 
 ### 2. Install dependency
 
@@ -41,10 +41,10 @@ Artinya: `drizzle-orm` untuk kodenya, `pg` untuk driver PostgreSQL, dan `drizzle
 Buka pgAdmin, klik kanan `Databases` > `Create` > `Database`, isi nama:
 
 ```
-kontrakhub
+KontrakHub
 ```
 
-Lalu Save. Database ini masih kosong, tabelnya dibuat di langkah 5.
+Lalu Save. PostgreSQL menyimpan nama tanpa tanda kutip jadi huruf kecil semua: `kontrakhub`. Database ini masih kosong, tabelnya dibuat di langkah 5.
 
 ### 4. Buat file `.env`
 
@@ -58,12 +58,12 @@ Isi `.env`:
 
 ```
 PORT=4000
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/Kontrakhub
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/kontrakhub
 JWT_SECRET=ganti-rahasia-ini
 JWT_EXPIRES_IN=1d
 ```
 
-Penjelasan `DATABASE_URL`: `postgres` pertama adalah username, `postgres` kedua adalah password, `localhost` adalah host, `5432` adalah port, dan K`ontrakhub` adalah nama database di langkah 3. Kalau password PostgreSQL di laptopmu bukan `postgres`, ganti bagian itu.
+Penjelasan `DATABASE_URL`: `postgres` pertama adalah username, `postgres` kedua adalah password, `localhost` adalah host, `5432` adalah port, dan `kontrakhub` (huruf kecil semua) adalah nama database di langkah 3. Kalau password PostgreSQL di laptopmu bukan `postgres`, ganti bagian itu.
 
 ### 5. Buat tabel
 
@@ -80,6 +80,8 @@ npm run db:seed
 ```
 
 Perintah ini mengisi 10 unit (KTR-01 sampai KTR-10) dan 1 akun pemilik. Harga: KTR-01 Rp850.000, KTR-02 sampai KTR-04 Rp700.000, KTR-05 sampai KTR-10 Rp600.000. Unit 01-06 terisi, 07-10 kosong.
+
+Seed ini menghapus semua isi tabel `unit` dan `pengguna` lalu mereset id ke 1 (`TRUNCATE ... RESTART IDENTITY`), jadi KTR-01 sampai KTR-10 mendapat id 1 sampai 10. Jalankan hanya di lokal untuk tes — jangan pernah di produksi/hosting, karena data asli akan hilang.
 
 Akun login:
 
@@ -109,6 +111,10 @@ Harus menjawab 200.
 
 ## Cara tes di Postman
 
+**Untuk cek respons JSON, pakai koleksi Postman yang sudah ada di repo ini: [postman-collection/Asah-KontrakHub.postman_collection.json](postman-collection/Asah-KontrakHub.postman_collection.json)**
+
+Link di atas bisa diklik di GitHub dan di VS Code, lalu file JSON-nya akan terbuka. Untuk menggunakannya di Postman, klik file itu, unduh, lalu di Postman pilih `Import` > pilih file tersebut. Setelah di-import, semua request (login, GET, POST, PUT, DELETE unit) sudah tersedia, tinggal ganti tokennya.
+
 ### 1. Login dulu untuk dapat token
 
 ```
@@ -133,10 +139,10 @@ Di tab `Auth`, pilih `Bearer Token`, tempel tokennya. Tanpa token, semua route u
 ### 3. Tes CRUD unit
 
 - `GET /api/v1/unit` harus menampilkan 10 unit.
-- `GET /api/v1/unit/36` memakai `id_unit`, bukan kode unit. Contoh: KTR-11 itu `id_unit` 36 di data contoh, bukan 11.
+- `GET /api/v1/unit/11` memakai `id_unit`, bukan kode unit. Setelah `npm run db:seed`, KTR-01 sampai KTR-10 mendapat id 1 sampai 10, jadi unit baru KTR-11 mendapat id 11, bukan 36.
 - `POST /api/v1/unit` dengan kode baru, contoh `KTR-11`, harus 201. Kalau pakai kode yang sudah ada, harus 409 duplikat.
-- `PUT /api/v1/unit/36` dengan body `{"status": "terisi"}` harus mengubah statusnya.
-- `DELETE /api/v1/unit/36` harus menghapusnya, lalu `GET` lagi harus 404.
+- `PUT /api/v1/unit/11` dengan body `{"status": "terisi"}` harus mengubah statusnya.
+- `DELETE /api/v1/unit/11` harus menghapusnya, lalu `GET` lagi harus 404.
 
 ## Endpoint
 
