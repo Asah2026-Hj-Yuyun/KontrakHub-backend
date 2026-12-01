@@ -4,6 +4,7 @@ const cors = require('cors');
 const { ok, gagal } = require('./utils/respon');
 const authRoutes = require('./routes/auth');
 const unitRoutes = require('./routes/unit')
+const penyewaRoutes = require('./routes/penyewa')
 
 const app = express()
 app.use(cors());
@@ -12,6 +13,7 @@ app.use(express.json())
 app.get('/health', (req, res) => ok(res, { status: 'ok'}))
 app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/unit', unitRoutes)
+app.use('/api/v1/penyewa', penyewaRoutes)
 
 app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'))
 

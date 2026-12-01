@@ -22,4 +22,18 @@ const pengguna = pgTable('pengguna', {
   dibuatPada: timestamp('dibuat_pada', { withTimezone: true}).defaultNow().notNull()
 })
 
-module.exports = { pengguna, unit}
+const penyewa = pgTable('penyewa', {
+
+    idPenyewa : serial('id_penyewa').primaryKey(),
+    kodePenyewa: varchar( 'kode_penyewa' , { length: 10}).unique(),
+    UnitId : integer('unit_id')
+            .notNull()
+              .references(() => unit.idUnit),
+    nama : varchar('nama', { length: 100}),
+    nomorHp : varchar('nomor_hp', { length: 20}),
+    dibuatPada: timestamp('dibuat_pada', { withTimezone: true}).defaultNow().notNull(),
+    diperbaruiPada: timestamp('diperbarui_pada', { withTimezone: true}).defaultNow().notNull()
+
+
+})
+module.exports = { pengguna, unit, penyewa}

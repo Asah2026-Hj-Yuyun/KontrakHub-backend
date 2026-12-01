@@ -5,7 +5,7 @@ const { gagal } = require('../utils/respon');
 function auth(req, res, next){
   const token = (req.headers.authorization || '').replace('Bearer ', '');
   if (!token)
-    return gagal(res, 401, 'TOken tidak ada, silahkan login dulu')
+    return gagal(res, 401, 'Token tidak ada, silahkan login dulu')
 try{
   req.pengguna = jwt.verify(token, process.env.JWT_SECRET);
   return next();
