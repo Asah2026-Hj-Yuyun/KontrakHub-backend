@@ -14,13 +14,13 @@ async function main () {
 
   await db.insert(pengguna).values({
     email: 'pemilik123@gmail.com',
-    hashKataSandi: hashPemilik,
+    hashPassword: hashPemilik,
     peran: 'pemilik'
   })
 
   await db.insert(pengguna).values({
     email: 'pendamping123@gmail.com',
-    hashKataSandi: hashPendamping,
+    hashPassword: hashPendamping,
     peran: 'pendamping'
   })
 
@@ -51,41 +51,41 @@ async function main () {
     })
   }
 
-const kodePenyewa = [
-  'PNY-01',
-  'PNY-02',
-  'PNY-03',
-  'PNY-04',
-  'PNY-05',
-  'PNY-06'
-];
+  const kodePenyewa = [
+    'PNY-01',
+    'PNY-02',
+    'PNY-03',
+    'PNY-04',
+    'PNY-05',
+    'PNY-06'
+  ]
 
-const namaPenyewa = [
-  'Andi Pratama',
-  'Budi Santoso',
-  'Citra Lestari',
-  'Dewi Anggraini',
-  'Eko Wijaya',
-  'Fitri Rahmawati'
-];
+  const namaPenyewa = [
+    'Andi Pratama',
+    'Budi Santoso',
+    'Citra Lestari',
+    'Dewi Anggraini',
+    'Eko Wijaya',
+    'Fitri Rahmawati'
+  ]
 
-const nomorHpPenyewa = [
-  '081234567801',
-  '081234567802',
-  '081234567803',
-  '081234567804',
-  '081234567805',
-  '081234567806'
-];
+  const nomorHpPenyewa = [
+    '081234567801',
+    '081234567802',
+    '081234567803',
+    '081234567804',
+    '081234567805',
+    '081234567806'
+  ]
 
-for (let i = 0; i < 6; i++) {
-  await db.insert(penyewa).values({
-    kodePenyewa: kodePenyewa[i],
-    UnitId: i + 1,
-    nama: namaPenyewa[i],
-    nomorHp: nomorHpPenyewa[i]
-  });
-}
+  for (let i = 0; i < 6; i++) {
+    await db.insert(penyewa).values({
+      kodePenyewa: kodePenyewa[i],
+      UnitId: i + 1,
+      nama: namaPenyewa[i],
+      nomorHp: nomorHpPenyewa[i]
+    })
+  }
 
   await pool.end()
 }

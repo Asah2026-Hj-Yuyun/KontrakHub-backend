@@ -1,38 +1,40 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const { ok, gagal } = require('./utils/respon');
-const authRoutes = require('./routes/auth');
+require('dotenv').config()
+const express = require('express')
+const cors = require('cors')
+const { ok, gagal } = require('./utils/respon')
+const authRoutes = require('./routes/auth')
 const unitRoutes = require('./routes/unit')
 const penyewaRoutes = require('./routes/penyewa')
+const masaSewaRoutes = require('./routes/masaSewa')
 
 const app = express()
-app.use(cors());
+app.use(cors())
 app.use(express.json())
 
-app.get('/health', (req, res) => ok(res, { status: 'ok'}))
+app.get('/health', (req, res) => ok(res, { status: 'ok' }))
 app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/unit', unitRoutes)
 app.use('/api/v1/penyewa', penyewaRoutes)
+app.use('/api/v1/masa-sewa', masaSewaRoutes)
 
 app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'))
 
-app.use((err , req, res, next) => {
-  const kode = err.cause?.code || err.code;
+app.use((err, req, res, next) => {
+  const kode = err.cause?.code || err.code
 
-  if ( kode === '23505') {
+  if (kode === '23505') {
     return gagal(res, 409, 'Data duplikat , sudah ada sebelumnya')
   }
-  if ( kode  === '23503') {
+  if (kode === '23503') {
     return gagal(res, 400, 'Data yang dirujuk tidak ditemukan')
   }
-  if ( kode === '23514'){
+  if (kode === '23514') {
     return gagal(res, 400, 'Data tidak memenuhi aturan CHECK')
   }
   return gagal(res, 500, err.message || 'Terjdi kesalahan di server')
 })
 
-const port = process.env.PORT || 4000;
+const port = process.env.PORT || 4000
 app.listen(port, () => {
   console.log('Server jalan di http:localhost:' + port)
 })

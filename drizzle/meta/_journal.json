@@ -8,6 +8,20 @@
       "when": 1795877152512,
       "tag": "0000_premium_saracen",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796312729030,
+      "tag": "0001_lonely_otto_octavius",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796315719734,
+      "tag": "0002_plain_psynapse",
+      "breakpoints": true
     }
   ]
 }

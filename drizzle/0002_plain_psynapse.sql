@@ -1,0 +1,1 @@
+ALTER TABLE "pengguna" RENAME COLUMN "hash_kata_sandi" TO "hash_password";
