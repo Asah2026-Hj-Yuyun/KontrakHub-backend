@@ -22,6 +22,10 @@ app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'))
 app.use((err, req, res, next) => {
   const kode = err.cause?.code || err.code
 
+  if (err.status) {
+    return gagal(res, err.status, err.message)
+  }
+
   if (kode === '23505') {
     return gagal(res, 409, 'Data duplikat , sudah ada sebelumnya')
   }
