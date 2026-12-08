@@ -85,7 +85,9 @@ const pembayaran = pgTable('pembayaran', {
   jatuhTempo: date('jatuh_tempo').notNull(),
   tanggalBayar: date('tanggal_bayar'),
   metode: varchar('metode', { length: 10 }),
-  dibuatPada: timestamp('dibuat_pada', { withTimezone: true }).defaultNow().notNull()
+  catatan: text('catatan'),
+  dibuatPada: timestamp('dibuat_pada', { withTimezone: true }).defaultNow().notNull(),
+  diperbaruiPada: timestamp('diperbarui_pada', { withTimezone: true }).defaultNow().notNull()
 }, t => [
   unique('pembayaran_sewa_periode_unik').on(t.masaSewaId, t.periode),
   check('pembayaran_nominal_positif', sql`${t.nominal} > 0`),

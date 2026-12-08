@@ -3,6 +3,7 @@ const l = require('./monitoring.logic')
 function idValid(v) { if (!/^\d+$/.test(String(v)) || !Number.isSafeInteger(Number(v)) || Number(v)<1 || Number(v)>2147483647) throw l.error('ID tidak valid'); return Number(v) }
 function periode(v) { if (!l.periodeValid(v)) throw l.error('Periode harus YYYY-MM'); return v }
 function rupiah(v) { if (v === null || v === '' || !Number.isSafeInteger(Number(v)) || Number(v)<=0 || Number(v)>2147483647) throw l.error('Nominal wajib berupa rupiah positif'); return Number(v) }
+function catatanValid(v) { if (v != null && (typeof v !== 'string' || v.length>1000)) throw l.error('Catatan maksimal 1000 karakter'); return v }
 async function dashboard(bulan) {
   const today=l.hariIni(); const p=periode(bulan ?? today.slice(0,7)); const d=await repo.snapshot(today)
   return {...l.ringkasan(d.units,d.tagihan,d.sewa,today,p), tanggal_acuan: today, units:d.units, reminders:l.reminder(d.tagihan,d.sewa,today).map(({nomor_hp,...r})=>r)}
@@ -20,13 +21,15 @@ async function buat(body) {
   let due=l.jatuhTempo(p,kontrak.hari_jatuh_tempo)
   if (due < kontrak.tanggal_mulai) due=kontrak.tanggal_mulai
   if (kontrak.tanggal_selesai && due > kontrak.tanggal_selesai) due=kontrak.tanggal_selesai
-  return repo.tambahTagihan(id,p,rupiah(kontrak.harga_per_bulan),due)
+  const harga=rupiah(kontrak.harga_per_bulan)
+  if (body.nominal !== undefined && rupiah(body.nominal)!==harga) throw l.error('Nominal harus sesuai harga sewa unit')
+  return repo.tambahTagihan(id,p,harga,due,catatanValid(body.catatan)??null)
 }
 async function bayar(id,body) {
   const nominal=rupiah(body.nominal)
   if (!l.tanggalValid(body.tanggal_bayar) || body.tanggal_bayar > l.hariIni()) throw l.error('Tanggal bayar tidak valid atau di masa depan')
   if (!['tunai','transfer'].includes(body.metode)) throw l.error('Metode harus tunai atau transfer')
-  return repo.bayar(idValid(id),body.tanggal_bayar,body.metode,nominal)
+  return repo.bayar(idValid(id),body.tanggal_bayar,body.metode,nominal,catatanValid(body.catatan))
 }
 async function reminders() {
   const today=l.hariIni(), d=await repo.snapshot(today)
