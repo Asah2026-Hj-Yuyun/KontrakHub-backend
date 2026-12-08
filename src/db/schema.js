@@ -71,4 +71,22 @@ const masaSewa = pgTable('masa_sewa', {
     .notNull()
 })
 
-module.exports = { pengguna, unit, penyewa, masaSewa }
+const pembayaran = pgTable('pembayaran', {
+  idPembayaran: serial('id_pembayaran').primaryKey(),
+  masaSewaId: integer('masa_sewa_id')
+    .notNull()
+    .references(() => masaSewa.idMasaSewa),
+  nominal: integer('nominal').notNull(),
+  status: varchar('status', { length: 20 }).notNull().default('belum_bayar'),
+  tanggalBayar: date('tanggal_bayar'),
+  metode: varchar('metode', { length: 30 }),
+  catatan: text('catatan'),
+  dibuatPada: timestamp('dibuat_pada', { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  diperbaruiPada: timestamp('diperbarui_pada', { withTimezone: true })
+    .defaultNow()
+    .notNull()
+})
+
+module.exports = { pengguna, unit, penyewa, masaSewa, pembayaran }
