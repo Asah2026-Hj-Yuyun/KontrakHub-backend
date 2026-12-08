@@ -22,6 +22,13 @@
       "when": 1796315719734,
       "tag": "0002_plain_psynapse",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796644216867,
+      "tag": "0003_lame_spiral",
+      "breakpoints": true
     }
   ]
 }

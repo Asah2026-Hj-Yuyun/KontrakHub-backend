@@ -6,6 +6,7 @@ const authRoutes = require('./routes/auth')
 const unitRoutes = require('./routes/unit')
 const penyewaRoutes = require('./routes/penyewa')
 const masaSewaRoutes = require('./routes/masaSewa')
+const pembayaranRoutes = require('./routes/pembayaran')
 
 const app = express()
 app.use(cors())
@@ -16,6 +17,7 @@ app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/unit', unitRoutes)
 app.use('/api/v1/penyewa', penyewaRoutes)
 app.use('/api/v1/masa-sewa', masaSewaRoutes)
+app.use('/api/v1/pembayaran', pembayaranRoutes)
 
 app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'))
 

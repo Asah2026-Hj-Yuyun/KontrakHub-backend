@@ -39,7 +39,7 @@ router.post('/login', async (req, res, next) => {
       return gagal(res, 401, 'Email atau kata sandi salah')
     }
 
-    const cocok = await bcrypt.compare(password, hasil[0].hashKataSandi)
+    const cocok = await bcrypt.compare(password, hasil[0].hashPassword)
     if (!cocok) return gagal(res, 401, 'Email atau kata sandi salah')
 
     return ok(res, {
