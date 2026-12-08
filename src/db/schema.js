@@ -5,8 +5,13 @@ const {
   integer,
   text,
   timestamp,
-  date
+  date,
+  unique,
+  check,
+  uniqueIndex
 } = require('drizzle-orm/pg-core')
+
+const { sql } = require('drizzle-orm')
 
 const unit = pgTable('unit', {
   idUnit: serial('id_unit').primaryKey(),
@@ -69,6 +74,35 @@ const masaSewa = pgTable('masa_sewa', {
   diperbaruiPada: timestamp('diperbarui_pada', { withTimezone: true })
     .defaultNow()
     .notNull()
-})
+}, t => [uniqueIndex('masa_sewa_satu_aktif_per_unit').on(t.UnitId).where(sql`${t.status} = 'aktif'`)])
 
-module.exports = { pengguna, unit, penyewa, masaSewa }
+// Satu tagihan bulanan per kontrak. Nominal disimpan sebagai snapshot rupiah.
+const pembayaran = pgTable('pembayaran', {
+  idPembayaran: serial('id_pembayaran').primaryKey(),
+  masaSewaId: integer('masa_sewa_id').notNull().references(() => masaSewa.idMasaSewa),
+  periode: varchar('periode', { length: 7 }).notNull(),
+  nominal: integer('nominal').notNull(),
+  jatuhTempo: date('jatuh_tempo').notNull(),
+  tanggalBayar: date('tanggal_bayar'),
+  metode: varchar('metode', { length: 10 }),
+  dibuatPada: timestamp('dibuat_pada', { withTimezone: true }).defaultNow().notNull()
+}, t => [
+  unique('pembayaran_sewa_periode_unik').on(t.masaSewaId, t.periode),
+  check('pembayaran_nominal_positif', sql`${t.nominal} > 0`),
+  check('pembayaran_metode_valid', sql`(${t.tanggalBayar} is null and ${t.metode} is null) or (${t.tanggalBayar} is not null and ${t.metode} in ('tunai', 'transfer') and ${t.metode} is not null)`)
+])
+
+const kondisiUnit = pgTable('kondisi_unit', {
+  idKondisi: serial('id_kondisi').primaryKey(),
+  unitId: integer('unit_id').notNull().references(() => unit.idUnit),
+  kondisi: varchar('kondisi', { length: 20 }).notNull(),
+  hunian: varchar('hunian', { length: 20 }).notNull(),
+  catatan: text('catatan'),
+  penggunaId: integer('pengguna_id').notNull().references(() => pengguna.idPengguna),
+  diperiksaPada: timestamp('diperiksa_pada', { withTimezone: true }).defaultNow().notNull()
+}, t => [
+  check('kondisi_unit_kondisi_valid', sql`${t.kondisi} in ('baik', 'perlu_perbaikan')`),
+  check('kondisi_unit_hunian_valid', sql`${t.hunian} in ('kosong', 'terisi')`)
+])
+
+module.exports = { pengguna, unit, penyewa, masaSewa, pembayaran, kondisiUnit }

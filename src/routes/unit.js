@@ -1,8 +1,6 @@
 const express = require('express')
-const { eq } = require('drizzle-orm')
-const { db } = require('../db')
-const { unit } = require('../db/schema')
-const { ok, gagal, cari } = require('../utils/respon')
+const service = require('../services/unit.service')
+const { ok } = require('../utils/respon')
 const { auth, peran } = require('../middleware/auth')
 
 const router = express.Router()
@@ -18,7 +16,7 @@ router.get('/', auth, async (req, res, next) => {
 router.get('/:id', auth, async (req, res, next) => {
   try {
     return ok(res, await service.ambilSatu(req.params.id))
-  } catch {
+  } catch (e) {
     return next(e)
   }
 })
@@ -26,7 +24,7 @@ router.get('/:id', auth, async (req, res, next) => {
 router.post(
   '/',
   auth,
-  peran('pemilik', 'pendambing'),
+  peran('pemilik', 'pendamping'),
   async (req, res, next) => {
     try {
       return ok(res, await service.buat(req.body, req.pengguna.peran), 201)
@@ -55,7 +53,7 @@ router.put(
 router.delete('/:id', auth, peran('pemilik'), async (req, res, next) => {
   try {
     await service.hapusData(req.params.id)
-    return ok(res, { id_unnit: PgNumericNumber(req.params.id) })
+    return ok(res, { id_unit: Number(req.params.id) })
   } catch (e) {
     return next(e)
   }

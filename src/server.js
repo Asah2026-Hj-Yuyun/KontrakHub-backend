@@ -6,6 +6,7 @@ const authRoutes = require('./routes/auth')
 const unitRoutes = require('./routes/unit')
 const penyewaRoutes = require('./routes/penyewa')
 const masaSewaRoutes = require('./routes/masaSewa')
+const monitoringRoutes = require('./routes/monitoring')
 
 const app = express()
 app.use(cors())
@@ -16,6 +17,7 @@ app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/unit', unitRoutes)
 app.use('/api/v1/penyewa', penyewaRoutes)
 app.use('/api/v1/masa-sewa', masaSewaRoutes)
+app.use('/api/v1', monitoringRoutes)
 
 app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'))
 
@@ -35,12 +37,15 @@ app.use((err, req, res, next) => {
   if (kode === '23514') {
     return gagal(res, 400, 'Data tidak memenuhi aturan CHECK')
   }
-  return gagal(res, 500, err.message || 'Terjdi kesalahan di server')
+  console.error(err)
+  return gagal(res, 500, 'Terjadi kesalahan di server')
 })
 
 const port = process.env.PORT || 4000
-app.listen(port, () => {
-  console.log('Server jalan di http:localhost:' + port)
-})
+if (require.main === module) {
+  app.listen(port, '127.0.0.1', () => {
+    console.log('Server jalan di http://127.0.0.1:' + port)
+  })
+}
 
 module.exports = app

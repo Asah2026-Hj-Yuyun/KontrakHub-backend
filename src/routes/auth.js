@@ -12,13 +12,13 @@ const router = express.Router()
 function buatToken (p) {
   return jwt.sign(
     {
-      id_pengguna: p.idpengguna,
+      id_pengguna: p.idPengguna,
       email: p.email,
       peran: p.peran
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: process.env.JWT_EXPIRESS || '1d'
+      expiresIn: process.env.JWT_EXPIRES_IN || process.env.JWT_EXPIRESS || '1d'
     }
   )
 }
@@ -26,9 +26,9 @@ function buatToken (p) {
 router.post('/login', async (req, res, next) => {
   try {
     const { email } = req.body
-    const password = req.body.password
+    const password = req.body.password ?? req.body.kata_sandi
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || !email || typeof password !== 'string' || !password) {
       return gagal(res, 400, 'Email dan kata sandi wajib diisi')
     }
     const hasil = await db
@@ -39,7 +39,7 @@ router.post('/login', async (req, res, next) => {
       return gagal(res, 401, 'Email atau kata sandi salah')
     }
 
-    const cocok = await bcrypt.compare(password, hasil[0].hashKataSandi)
+    const cocok = await bcrypt.compare(password, hasil[0].hashPassword)
     if (!cocok) return gagal(res, 401, 'Email atau kata sandi salah')
 
     return ok(res, {

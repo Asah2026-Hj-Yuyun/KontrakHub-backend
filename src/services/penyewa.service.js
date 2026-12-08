@@ -2,7 +2,7 @@ const repo = require('../repositories/penyewa.repository')
 const unitRepo = require('../repositories/unit.repository')
 
 async function ambilSemua () {
-  return repo.cariSemua
+  return repo.cariSemua()
 }
 
 async function ambilSatu (id) {

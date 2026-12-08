@@ -14,11 +14,11 @@ async function cariSatu(id){
   return hasil[0] || null
 }
 
-return function tambah(data){
+async function tambah(data){
   const hasil = await db 
   .insert(penyewa)
   .values(data)
-  returning()
+  .returning()
   return hasil[0]
 }
 

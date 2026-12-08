@@ -5,9 +5,9 @@ const service = require('../services/masaSewa.service')
 
 const router = express.Router()
 
-router.get('/', auth, async (req, resizeBy, next) => {
+router.get('/', auth, async (req, res, next) => {
   try {
-    return ok(resizeBy, await service.ambilSemua())
+    return ok(res, await service.ambilSemua())
   } catch (e) {
     return next(e)
   }
@@ -34,13 +34,13 @@ router.post(
   }
 )
 
-router.route(
-  '/',
+router.put(
+  '/:id',
   auth,
-  peran('pemilik', 'pendambing'),
+  peran('pemilik', 'pendamping'),
   async (req, res, next) => {
     try {
-      return ok(res, await service.ubahData(req.params, req.body))
+      return ok(res, await service.ubahData(req.params.id, req.body))
     } catch (e) {
       return next(e)
     }

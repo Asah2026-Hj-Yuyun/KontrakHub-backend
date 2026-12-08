@@ -24,7 +24,7 @@ router.get('/:id', auth, async (req, res, next) => {
 router.post(
   '/',
   auth,
-  peran('pemilik', 'pendambing'),
+  peran('pemilik', 'pendamping'),
   async (req, res, next) => {
     try {
       return ok(res, await service.buat(req.body), 201)
@@ -33,6 +33,10 @@ router.post(
     }
   }
 )
+
+router.put('/:id', auth, peran('pemilik', 'pendamping'), async (req, res, next) => {
+  try { return ok(res, await service.ubahData(req.params.id, req.body)) } catch (e) { return next(e) }
+})
 
 router.delete('/:id', auth, peran('pemilik'), async (req, res, next) => {
   try {

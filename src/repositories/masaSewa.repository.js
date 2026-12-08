@@ -18,7 +18,7 @@ async function cariAKtifUnit (unitid) {
   return db
     .select()
     .from(masaSewa)
-    .where(and(eq(masaSewa.UnitId, UnitId), eq(masaSewa.status, 'aktif')))
+    .where(and(eq(masaSewa.UnitId, unitid), eq(masaSewa.status, 'aktif')))
 }
 
 async function tambah (data) {
