@@ -20,6 +20,7 @@ app.use('/api/v1/penyewa', penyewaRoutes)
 app.use('/api/v1/masa-sewa', masaSewaRoutes)
 app.use('/api/v1/pembayaran', pembayaranRoutes)
 app.use('/api/v1', monitoringRoutes)
+app.use('/api/v1', require('./routes/asisten'))
 
 app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'))
 
