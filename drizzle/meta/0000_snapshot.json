@@ -1,0 +1,793 @@
+{
+  "id": "cc0bc13f-d9ca-4a2b-8886-655df5c9aa2b",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.pengguna": {
+      "name": "pengguna",
+      "schema": "",
+      "columns": {
+        "id_pengguna": {
+          "name": "id_pengguna",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nama": {
+          "name": "nama",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hash_kata_sandi": {
+          "name": "hash_kata_sandi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "peran": {
+          "name": "peran",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "pengguna_email_unique": {
+          "name": "pengguna_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "pengguna_peran_check": {
+          "name": "pengguna_peran_check",
+          "value": "\"pengguna\".\"peran\" IN ('pemilik', 'pendamping')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.unit": {
+      "name": "unit",
+      "schema": "",
+      "columns": {
+        "id_unit": {
+          "name": "id_unit",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kode_unit": {
+          "name": "kode_unit",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "harga_per_bulan": {
+          "name": "harga_per_bulan",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lebar_unit": {
+          "name": "lebar_unit",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kamar_tidur": {
+          "name": "kamar_tidur",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "kamar_mandi": {
+          "name": "kamar_mandi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "dapur": {
+          "name": "dapur",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'kosong'"
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "unit_kode_unit_unique": {
+          "name": "unit_kode_unit_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "kode_unit"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "unit_harga_check": {
+          "name": "unit_harga_check",
+          "value": "\"unit\".\"harga_per_bulan\" > 0"
+        },
+        "unit_status_check": {
+          "name": "unit_status_check",
+          "value": "\"unit\".\"status\" IN ('kosong', 'terisi')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.penyewa": {
+      "name": "penyewa",
+      "schema": "",
+      "columns": {
+        "id_penyewa": {
+          "name": "id_penyewa",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kode_penyewa": {
+          "name": "kode_penyewa",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama": {
+          "name": "nama",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nomor_hp": {
+          "name": "nomor_hp",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "penyewa_kode_penyewa_unique": {
+          "name": "penyewa_kode_penyewa_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "kode_penyewa"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.masa_sewa": {
+      "name": "masa_sewa",
+      "schema": "",
+      "columns": {
+        "id_masa_sewa": {
+          "name": "id_masa_sewa",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "penyewa_id": {
+          "name": "penyewa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit_id": {
+          "name": "unit_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tanggal_mulai": {
+          "name": "tanggal_mulai",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tanggal_selesai": {
+          "name": "tanggal_selesai",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hari_jatuh_tempo": {
+          "name": "hari_jatuh_tempo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'aktif'"
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "satu_sewa_aktif_per_unit": {
+          "name": "satu_sewa_aktif_per_unit",
+          "columns": [
+            {
+              "expression": "unit_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"masa_sewa\".\"status\" = 'aktif'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "masa_sewa_penyewa_id_penyewa_id_penyewa_fk": {
+          "name": "masa_sewa_penyewa_id_penyewa_id_penyewa_fk",
+          "tableFrom": "masa_sewa",
+          "tableTo": "penyewa",
+          "columnsFrom": [
+            "penyewa_id"
+          ],
+          "columnsTo": [
+            "id_penyewa"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "masa_sewa_unit_id_unit_id_unit_fk": {
+          "name": "masa_sewa_unit_id_unit_id_unit_fk",
+          "tableFrom": "masa_sewa",
+          "tableTo": "unit",
+          "columnsFrom": [
+            "unit_id"
+          ],
+          "columnsTo": [
+            "id_unit"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "masa_sewa_tanggal_check": {
+          "name": "masa_sewa_tanggal_check",
+          "value": "\"masa_sewa\".\"tanggal_selesai\" IS NULL OR \"masa_sewa\".\"tanggal_selesai\" >= \"masa_sewa\".\"tanggal_mulai\""
+        },
+        "masa_sewa_jatuh_tempo_check": {
+          "name": "masa_sewa_jatuh_tempo_check",
+          "value": "\"masa_sewa\".\"hari_jatuh_tempo\" BETWEEN 1 AND 31"
+        },
+        "masa_sewa_status_check": {
+          "name": "masa_sewa_status_check",
+          "value": "\"masa_sewa\".\"status\" IN ('aktif', 'selesai')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.pemesanan": {
+      "name": "pemesanan",
+      "schema": "",
+      "columns": {
+        "id_pemesanan": {
+          "name": "id_pemesanan",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "unit_id": {
+          "name": "unit_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_calon": {
+          "name": "nama_calon",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nomor_hp": {
+          "name": "nomor_hp",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jumlah_dp": {
+          "name": "jumlah_dp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tanggal_dp": {
+          "name": "tanggal_dp",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(15)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'menunggu'"
+        },
+        "masa_sewa_id": {
+          "name": "masa_sewa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pemesanan_unit_id_unit_id_unit_fk": {
+          "name": "pemesanan_unit_id_unit_id_unit_fk",
+          "tableFrom": "pemesanan",
+          "tableTo": "unit",
+          "columnsFrom": [
+            "unit_id"
+          ],
+          "columnsTo": [
+            "id_unit"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "pemesanan_masa_sewa_id_masa_sewa_id_masa_sewa_fk": {
+          "name": "pemesanan_masa_sewa_id_masa_sewa_id_masa_sewa_fk",
+          "tableFrom": "pemesanan",
+          "tableTo": "masa_sewa",
+          "columnsFrom": [
+            "masa_sewa_id"
+          ],
+          "columnsTo": [
+            "id_masa_sewa"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "pemesanan_dp_check": {
+          "name": "pemesanan_dp_check",
+          "value": "\"pemesanan\".\"jumlah_dp\" > 0"
+        },
+        "pemesanan_status_check": {
+          "name": "pemesanan_status_check",
+          "value": "\"pemesanan\".\"status\" IN ('menunggu', 'jadi_sewa', 'batal')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.pembayaran": {
+      "name": "pembayaran",
+      "schema": "",
+      "columns": {
+        "id_pembayaran": {
+          "name": "id_pembayaran",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "masa_sewa_id": {
+          "name": "masa_sewa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periode": {
+          "name": "periode",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jumlah": {
+          "name": "jumlah",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "metode": {
+          "name": "metode",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tanggal_bayar": {
+          "name": "tanggal_bayar",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bukti_transfer": {
+          "name": "bukti_transfer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(25)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'belum_ditagih'"
+        },
+        "sudah_diverifikasi": {
+          "name": "sudah_diverifikasi",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "diverifikasi_oleh": {
+          "name": "diverifikasi_oleh",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "catatan": {
+          "name": "catatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pembayaran_masa_sewa_id_masa_sewa_id_masa_sewa_fk": {
+          "name": "pembayaran_masa_sewa_id_masa_sewa_id_masa_sewa_fk",
+          "tableFrom": "pembayaran",
+          "tableTo": "masa_sewa",
+          "columnsFrom": [
+            "masa_sewa_id"
+          ],
+          "columnsTo": [
+            "id_masa_sewa"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "pembayaran_diverifikasi_oleh_pengguna_id_pengguna_fk": {
+          "name": "pembayaran_diverifikasi_oleh_pengguna_id_pengguna_fk",
+          "tableFrom": "pembayaran",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "diverifikasi_oleh"
+          ],
+          "columnsTo": [
+            "id_pengguna"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "pembayaran_masa_sewa_periode_unique": {
+          "name": "pembayaran_masa_sewa_periode_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "masa_sewa_id",
+            "periode"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "pembayaran_periode_check": {
+          "name": "pembayaran_periode_check",
+          "value": "\"pembayaran\".\"periode\" ~ '^[0-9]{4}-[0-9]{2}$'"
+        },
+        "pembayaran_jumlah_check": {
+          "name": "pembayaran_jumlah_check",
+          "value": "\"pembayaran\".\"jumlah\" > 0"
+        },
+        "pembayaran_metode_check": {
+          "name": "pembayaran_metode_check",
+          "value": "\"pembayaran\".\"metode\" IN ('transfer', 'tunai')"
+        },
+        "pembayaran_status_check": {
+          "name": "pembayaran_status_check",
+          "value": "\"pembayaran\".\"status\" IN ('belum_ditagih', 'menunggu_verifikasi', 'lunas')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.keluhan": {
+      "name": "keluhan",
+      "schema": "",
+      "columns": {
+        "id_keluhan": {
+          "name": "id_keluhan",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "unit_id": {
+          "name": "unit_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "penyewa_id": {
+          "name": "penyewa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "judul": {
+          "name": "judul",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deskripsi": {
+          "name": "deskripsi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tingkat_urgensi": {
+          "name": "tingkat_urgensi",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'sedang'"
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(15)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'baru'"
+        },
+        "tanggung_jawab": {
+          "name": "tanggung_jawab",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dilaporkan_pada": {
+          "name": "dilaporkan_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "selesai_pada": {
+          "name": "selesai_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "catatan": {
+          "name": "catatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "keluhan_unit_id_unit_id_unit_fk": {
+          "name": "keluhan_unit_id_unit_id_unit_fk",
+          "tableFrom": "keluhan",
+          "tableTo": "unit",
+          "columnsFrom": [
+            "unit_id"
+          ],
+          "columnsTo": [
+            "id_unit"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "keluhan_penyewa_id_penyewa_id_penyewa_fk": {
+          "name": "keluhan_penyewa_id_penyewa_id_penyewa_fk",
+          "tableFrom": "keluhan",
+          "tableTo": "penyewa",
+          "columnsFrom": [
+            "penyewa_id"
+          ],
+          "columnsTo": [
+            "id_penyewa"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "keluhan_urgensi_check": {
+          "name": "keluhan_urgensi_check",
+          "value": "\"keluhan\".\"tingkat_urgensi\" IN ('rendah', 'sedang', 'mendesak')"
+        },
+        "keluhan_status_check": {
+          "name": "keluhan_status_check",
+          "value": "\"keluhan\".\"status\" IN ('baru', 'ditangani', 'selesai')"
+        },
+        "keluhan_tanggung_jawab_check": {
+          "name": "keluhan_tanggung_jawab_check",
+          "value": "\"keluhan\".\"tanggung_jawab\" IN ('pemilik', 'penyewa')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.pengingat_log": {
+      "name": "pengingat_log",
+      "schema": "",
+      "columns": {
+        "id_pengingat": {
+          "name": "id_pengingat",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "pembayaran_id": {
+          "name": "pembayaran_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tahap": {
+          "name": "tahap",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cara": {
+          "name": "cara",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dikirim_pada": {
+          "name": "dikirim_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "dikirim_oleh": {
+          "name": "dikirim_oleh",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pengingat_log_pembayaran_id_pembayaran_id_pembayaran_fk": {
+          "name": "pengingat_log_pembayaran_id_pembayaran_id_pembayaran_fk",
+          "tableFrom": "pengingat_log",
+          "tableTo": "pembayaran",
+          "columnsFrom": [
+            "pembayaran_id"
+          ],
+          "columnsTo": [
+            "id_pembayaran"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "pengingat_log_dikirim_oleh_pengguna_id_pengguna_fk": {
+          "name": "pengingat_log_dikirim_oleh_pengguna_id_pengguna_fk",
+          "tableFrom": "pengingat_log",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "dikirim_oleh"
+          ],
+          "columnsTo": [
+            "id_pengguna"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "pengingat_cara_check": {
+          "name": "pengingat_cara_check",
+          "value": "\"pengingat_log\".\"cara\" IN ('manual', 'otomatis')"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

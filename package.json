@@ -1,0 +1,22 @@
+{
+  "name": "kontrakan-drizzle-600ribu",
+  "version": "1.0.0",
+  "description": "Database kontrakan Haji Yuyun versi sederhana dengan Drizzle ORM, varian harga unit 07-10 Rp600.000",
+  "main": "src/db/query-contoh.js",
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node src/db/seed.js",
+    "db:query": "node src/db/query-contoh.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  },
+  "private": true
+}
