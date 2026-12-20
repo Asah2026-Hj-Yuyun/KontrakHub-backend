@@ -7,7 +7,13 @@ const router = express.Router()
 
 router.get('/', auth, async (req, res, next) => {
   try {
-    return ok(res, await service.ambilSemua())
+    const units = await service.ambilSemua()
+    // Pertahankan nama Drizzle untuk frontend dan kontrak snake_case untuk AI.
+    return ok(res, units.map(unit => ({
+      ...unit,
+      kode_unit: unit.kodeUnit ?? unit.kode_unit,
+      harga_per_bulan: unit.hargaPerBulan ?? unit.harga_per_bulan
+    })))
   } catch (e) {
     return next(e)
   }
